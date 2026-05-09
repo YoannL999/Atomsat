@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="../css/style.css" rel="stylesheet">
+    <script src="../js/burger.js" defer></script>
+    <script src="../js/popup.js" defer></script>
+    <script src="../js/box.js" defer></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto+Condensed:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+    <title>Atomsat</title>
+</head>
+<body>
+    <header>
+        <h1 class="header__title">ATOMSAT</h1>
+            <button class="header__burger" id="header__burger">
+            <span></span>
+            <span></span>
+            <span></span>           
+        </button>
+        <nav>
+            <div class="header__nav" id="header__nav">
+                <a href="../index.html">Accueil</a>
+                <a href="description.html">Description</a>
+                <a href="catalogue.html">Catalogue</a>
+                <a href="">Catégorie 4</a>
+                <a href="">Catégorie 5</a>
+                <a href="">Catégorie 6</a>
+            </div>
+        </nav>
+    </header>
+
+    <aside>
+        <div class="btn__modeles">
+            <button>Modèles "T"</button>
+            <button>Modèles "P"</button>
+            <button>Modèles "PX"</button>
+        </div>
+    </aside>
+
+    <main>
+        <section>
+            <h2 id="caract">Caractéristiques électriques :</h2>
+            <div class="box__caract">
+                <div class="box__caract__1">
+                <ul>
+                    <li>Fréquence d'alimentation : 50 à 400 Hz</li>
+                    <li>Surcharges admissibles (à 20°C) : 10 ln pendant 2 sec, 2 ln pendant 15 min, 1.5 ln pendant 1 h, 1.25 ln pendant 2 h</li>
+                    <li>Rigidité diélectique : 2500 Veff 50Hz 1 mn</li>
+                    <li>Résistance d'isolement : &ge; 1 KM&#8486; sous 500 Vcc</li>
+                </ul>
+                </div>
+            </div>
+            <br>
+            <h2 id="schema">Schémas électriques :</h2>
+            <div class="img__schema_elec">               
+                <img src="../src/schema_elec_1.jpg" alt="schéma électrique" class="img__schema_elec__1" id="img__schema_elec1">
+                <img src="../src/schema_elec_2.jpg" alt="schéma électrique" class="img__schema_elec__2" id="img__schema_elec2">
+            </div>
+            <br>
+            <h2 id="presentation1">Présentation :</h2>
+            <div class="box__presentation1" id="box__presentation1">
+                <div class="box__presentation1__1">
+                    <p><em><u>Modèle T :</u></em></p>
+                    <p>Nu, pour fixation en tableau</p>
+                    <p>Bouton et cadran gravé de 0 à 100%</p>
+                    <p>Raccordement par bornes à vis</p>
+                </div>
+                <div class="box__presentation1__2">
+                    <p><em><u>Modèle P :</u></em></p>
+                    <p>Protégé, en boitier</p>
+                    <p>Bouton et cadran gravé de 0 à 100%</p>
+                    <p>Raccordement par bornes de sécurité</p>                        
+                </div>
+                <div class="box__presentation1__3">
+                    <p><em><u>Modèle PX :</u></em></p>
+                    <p>Idem à P, sauf :</p>
+                    <p>Raccordement par cordon d'alimentation</p>
+                    <p>Sortie pour utlisation sur prise</p>
+                    <p>Protection par fusible</p>                        
+                </div>
+            </div>
+            <br>
+            <h2 id="presentation2">Autres modèles (nous consulter)</h2>
+            <div class="box__presentation2">
+                <div class="box__presentation2__1">
+                    <p><em><u>Modèle VA (nous consulter) :</u></em></p>
+                    <p>en coffret équipé de voltmètre, ampèremètre, cordon d'alimentation, 2 prises et disjoncteur</p>
+                </div>
+                <div class="box__presentation2__2">   
+                    <p><em><u>Modèle MOT (nous consulter) :</u></em></p>
+                    <p>motorisé, contacts fin de course</p>
+                    <p>Mallette d'alimentation</p>
+                    <p>Caisse de débit</p>
+                    <p>Multiple : couplage en série ou en parallèle, triphasé étoile ou triangle ouvert</p>                        
+                </div> 
+            </div>
+            <div class="img__modele">               
+                <img src="../src/modele_T.jpg" alt="modèle T" class="img__modele__1">
+                <img src="../src/modele_P.jpg" alt="modèle P" class="img__modele__2">
+            </div> 
+            <h2>Catalogue :</h2>                              
+
+
+        </section>
+    </main>
+
+    <footer>
+        <p>Sarl Atomsat - 115 Boulevard des Loges - 53940 Saint Berthevin - France</p>
+        <p>Siret : 515 409 274 00013 - RCS Laval - NAF:2790Z</p>
+        <p><a href="mailto: contact@atomsat.com"><b>contact@atomsat.com</b></a></p>
+    </footer>
+
+    <!--popup-->
+    <div class="popupBackground">
+        <div class="popup1">
+            <img src="../src/schema_elec_1.jpg" alt="Schéma électrique" class="schema_elec_1">
+        </div>
+        <div class="popup2">
+            <img src="../src/schema_elec_2.jpg" alt="Schéma électrique" class="schema_elec_2">
+        </div>
+    </div>
+</body>
+</html>            

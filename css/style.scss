@@ -9,9 +9,12 @@ body {
 }
 
 h2 {
-    text-decoration: underline;
     font-style: italic;
     text-indent: 15px;
+    font-size: 1.2em;
+    &:hover {
+        text-decoration: underline;
+    }
 }
 
 header {
@@ -44,8 +47,7 @@ header {
             height: 35px;
             z-index: 2;
             background-color: cornsilk;
-            transition-property: transform;
-            transition-duration: 400ms;
+            transition: transform 400ms;   
             & span {
                     width: 30px;
                     height: 4px;
@@ -78,8 +80,7 @@ header {
                 color: black;
                 text-decoration: none;
                 &:hover {
-                    transition-property: transform;
-                    transition-duration: 400ms;
+                    transition: transform 400ms;
                     transform: scale(1.1);
                     padding-left:20px;
                 }
@@ -93,34 +94,167 @@ header {
         }
 }
 
+aside {
+    position: fixed;
+    top: 200px;
+    width: 10%;
+    display: flex;
+    flex-direction: column;
+    padding: 15px;
+    z-index: 1;
+        & button {
+            margin: 15px;
+            padding: 10px;
+            border-radius: 7px;
+            border: solid 1px black;
+            background-color: cornsilk;
+            width: 100%;
+            cursor: pointer;
+            transition: transform 400ms;   
+            &:hover {
+                transform: scale(1.15);
+            }
+        }
+}
+
 main {
-    padding: 150px 5% 5% 25%;
+    padding: 150px 10% 5% 15%;
     font-size: 1em;
 }
 
 section {
         background-color: cornsilk;
-        padding: 50px;
+        padding: 60px;
         text-align: justify;
         border-radius: 20px;
-    .img__accueil {
+    .img__accueil, .img__description {
         float: right;
-        width: 200px;
+        padding: 50px 0 0 25px;
         &__1, &__2 {
-            border: solid 1px;
             width: 200px;
+            }
+        }    
+    .img__schema_elec, .img__modele {
+        display: flex;
+        margin: auto;
+        justify-content: center;    
+    }
+    .img__schema_elec {
+        cursor: pointer;
+    }
+
+
+    .img__accueil, .img__description, .img__schema_elec, .img__modele {        
+        &__1, &__2 {
+            border: solid 1px;           
             height: auto;
-            margin: 10px;
+            margin: 15px;
+            border-radius: 7px;
+            box-shadow: 0 10px 20px rgb(0 0 0 / 50%);
+        }
+    }    
+    .img__accueil, .img__description, .img__schema_elec {
+        width: 200px;    
+    }
+
+    & li {
+        line-height: 2em;
+    }
+
+    
+    #caract, #schema, #presentation1, #presentation2 {
+        display: inline-block;
+    }
+    #caract:hover, #schema:hover, #presentation1:hover, #presentation2:hover {
+        cursor: pointer;
+        transition-property: transform;
+        transition-duration: 400ms;
+        transform: scale(1.15);
+    }
+
+    .box__presentation1, .box__presentation2, .box__caract, .img__schema_elec  {
+        display: grid;
+        grid-template-rows: auto;
+        grid-gap: 15px;
+        &__1, &__2, &__3 {
+            text-align: left;
+            border: solid 1px;
+            padding: 15px;
+            border-radius: 7px;
+            background-color: blanchedalmond;
+            box-shadow: 0 10px 30px rgb(0 0 0 / 50%);
+        }
+        &.hidden {
+            display: none;
         }
     }
-}
+    .box__caract {
+        grid-template-columns: 1fr;
+        &__1 {
+        grid-column: 1/2; 
+        }
+    }
+
+    .box__presentation1 {
+        grid-template-columns: repeat(3, 1fr);
+        &__1 {
+            grid-column: 1/2;
+        }
+        &__2 {
+            grid-column: 2/3;
+        }
+        &__3 {
+            grid-column: 3/4;
+            }
+        }
+    .box__presentation2, .img__schema_elec {
+        grid-template-columns: 1fr 1fr;
+        &__1 {
+            grid-column: 1/2;
+        }
+        &__2 {
+            grid-column: 2/3;
+        }        
+    } 
+}   
 
 footer {
     color: white;
     background-color: black;
     padding: 15px 0 15px 0;
     text-align: center;
+    a {
+        color: chartreuse;
+    }
 }
+
+.popupBackground {
+    display: none;
+    /*position: fixed;*/
+    inset: 0;
+    height: 100vh;
+    width: 100vw;
+    background-color: rgba(0, 0, 0, 0.5);
+    z-index: 3;
+        &.active {
+            position: fixed;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }    
+    }
+
+.popup1, .popup2 {
+    display: none;
+        &.active {
+            display: block;
+        }
+        & img {
+            width: 300px;
+            border-radius: 7px;
+        }
+    }
+
 
 /* responsive telephones*/
 @media (max-width: 768px) {
@@ -145,15 +279,55 @@ footer {
     }
 
     main {
-    padding: 150px 0 0 0;
+    padding: 75px 0 0 75px;
     font-size: 1.2em;
+    }
+
+    aside {
+        top : 50px;
+        padding: 0;       
+        & button {
+            margin: 25px 0 0 5px;
+            width: auto;
+        }
     }
 
     section {
         padding: 25px;
-        .img__accueil {
+        .img__accueil, .img__description, .img__modele {
             display: none;
         }
+        .img__schema_elec, .img__modele {
+            &__1, &__2 {
+            width: 200px;
+            }
+        }
+        .box__presentation1 {
+            grid-template-rows: 3fr;
+        }
+        .box__presentation2 {
+            grid-template-rows: 2fr;
+        }        
+        .box__presentation1, .box__presentation2 {
+            grid-template-columns: 1fr;
+            &__1, &__2, &__3 {
+                grid-column: 1;
+                position: static;
+            }
+            &__1 {
+                grid-row: 1;
+            }
+            &__2 {
+                grid-row: 2;
+            }
+            &__3 {
+                grid-row: 3;
+            }
+        }
+
+
     }
+
+
 
 }

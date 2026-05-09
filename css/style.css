@@ -9,9 +9,12 @@ body {
 }
 
 h2 {
-  text-decoration: underline;
   font-style: italic;
   text-indent: 15px;
+  font-size: 1.2em;
+}
+h2:hover {
+  text-decoration: underline;
 }
 
 header {
@@ -45,8 +48,7 @@ header .header__burger {
   height: 35px;
   z-index: 2;
   background-color: cornsilk;
-  transition-property: transform;
-  transition-duration: 400ms;
+  transition: transform 400ms;
 }
 header .header__burger span {
   width: 30px;
@@ -81,8 +83,7 @@ header .header__nav a {
   text-decoration: none;
 }
 header .header__nav a:hover {
-  transition-property: transform;
-  transition-duration: 400ms;
+  transition: transform 400ms;
   transform: scale(1.1);
   padding-left: 20px;
 }
@@ -93,26 +94,119 @@ header .header__nav.active {
   max-height: 500px;
 }
 
+aside {
+  position: fixed;
+  top: 200px;
+  width: 10%;
+  display: flex;
+  flex-direction: column;
+  padding: 15px;
+  z-index: 1;
+}
+aside button {
+  margin: 15px;
+  padding: 10px;
+  border-radius: 7px;
+  border: solid 1px black;
+  background-color: cornsilk;
+  width: 100%;
+  cursor: pointer;
+  transition: transform 400ms;
+}
+aside button:hover {
+  transform: scale(1.15);
+}
+
 main {
-  padding: 150px 5% 5% 25%;
+  padding: 150px 10% 5% 15%;
   font-size: 1em;
 }
 
 section {
   background-color: cornsilk;
-  padding: 50px;
+  padding: 60px;
   text-align: justify;
   border-radius: 20px;
 }
-section .img__accueil {
+section .img__accueil, section .img__description {
   float: right;
+  padding: 50px 0 0 25px;
+}
+section .img__accueil__1, section .img__accueil__2, section .img__description__1, section .img__description__2 {
   width: 200px;
 }
-section .img__accueil__1, section .img__accueil__2 {
+section .img__schema_elec, section .img__modele {
+  display: flex;
+  margin: auto;
+  justify-content: center;
+}
+section .img__schema_elec {
+  cursor: pointer;
+}
+section .img__accueil__1, section .img__accueil__2, section .img__description__1, section .img__description__2, section .img__schema_elec__1, section .img__schema_elec__2, section .img__modele__1, section .img__modele__2 {
   border: solid 1px;
-  width: 200px;
   height: auto;
-  margin: 10px;
+  margin: 15px;
+  border-radius: 7px;
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.5);
+}
+section .img__accueil, section .img__description, section .img__schema_elec {
+  width: 200px;
+}
+section li {
+  line-height: 2em;
+}
+section #caract, section #schema, section #presentation1, section #presentation2 {
+  display: inline-block;
+}
+section #caract:hover, section #schema:hover, section #presentation1:hover, section #presentation2:hover {
+  cursor: pointer;
+  transition-property: transform;
+  transition-duration: 400ms;
+  transform: scale(1.15);
+}
+section .box__presentation1, section .box__presentation2, section .box__caract, section .img__schema_elec {
+  display: grid;
+  grid-template-rows: auto;
+  grid-gap: 15px;
+}
+section .box__presentation1__1, section .box__presentation1__2, section .box__presentation1__3, section .box__presentation2__1, section .box__presentation2__2, section .box__presentation2__3, section .box__caract__1, section .box__caract__2, section .box__caract__3, section .img__schema_elec__1, section .img__schema_elec__2, section .img__schema_elec__3 {
+  text-align: left;
+  border: solid 1px;
+  padding: 15px;
+  border-radius: 7px;
+  background-color: blanchedalmond;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+}
+section .box__presentation1.hidden, section .box__presentation2.hidden, section .box__caract.hidden, section .img__schema_elec.hidden {
+  display: none;
+}
+section .box__caract {
+  grid-template-columns: 1fr;
+}
+section .box__caract__1 {
+  grid-column: 1/2;
+}
+section .box__presentation1 {
+  grid-template-columns: repeat(3, 1fr);
+}
+section .box__presentation1__1 {
+  grid-column: 1/2;
+}
+section .box__presentation1__2 {
+  grid-column: 2/3;
+}
+section .box__presentation1__3 {
+  grid-column: 3/4;
+}
+section .box__presentation2, section .img__schema_elec {
+  grid-template-columns: 1fr 1fr;
+}
+section .box__presentation2__1, section .img__schema_elec__1 {
+  grid-column: 1/2;
+}
+section .box__presentation2__2, section .img__schema_elec__2 {
+  grid-column: 2/3;
 }
 
 footer {
@@ -120,6 +214,36 @@ footer {
   background-color: black;
   padding: 15px 0 15px 0;
   text-align: center;
+}
+footer a {
+  color: chartreuse;
+}
+
+.popupBackground {
+  display: none;
+  /*position: fixed;*/
+  inset: 0;
+  height: 100vh;
+  width: 100vw;
+  background-color: rgba(0, 0, 0, 0.5);
+  z-index: 3;
+}
+.popupBackground.active {
+  position: fixed;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.popup1, .popup2 {
+  display: none;
+}
+.popup1.active, .popup2.active {
+  display: block;
+}
+.popup1 img, .popup2 img {
+  width: 300px;
+  border-radius: 7px;
 }
 
 /* responsive telephones*/
@@ -143,13 +267,46 @@ footer {
     font-size: 1.2em;
   }
   main {
-    padding: 150px 0 0 0;
+    padding: 75px 0 0 75px;
     font-size: 1.2em;
+  }
+  aside {
+    top: 50px;
+    padding: 0;
+  }
+  aside button {
+    margin: 25px 0 0 5px;
+    width: auto;
   }
   section {
     padding: 25px;
   }
-  section .img__accueil {
+  section .img__accueil, section .img__description, section .img__modele {
     display: none;
+  }
+  section .img__schema_elec__1, section .img__schema_elec__2, section .img__modele__1, section .img__modele__2 {
+    width: 200px;
+  }
+  section .box__presentation1 {
+    grid-template-rows: 3fr;
+  }
+  section .box__presentation2 {
+    grid-template-rows: 2fr;
+  }
+  section .box__presentation1, section .box__presentation2 {
+    grid-template-columns: 1fr;
+  }
+  section .box__presentation1__1, section .box__presentation1__2, section .box__presentation1__3, section .box__presentation2__1, section .box__presentation2__2, section .box__presentation2__3 {
+    grid-column: 1;
+    position: static;
+  }
+  section .box__presentation1__1, section .box__presentation2__1 {
+    grid-row: 1;
+  }
+  section .box__presentation1__2, section .box__presentation2__2 {
+    grid-row: 2;
+  }
+  section .box__presentation1__3, section .box__presentation2__3 {
+    grid-row: 3;
   }
 }/*# sourceMappingURL=style.css.map */
